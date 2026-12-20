@@ -1,0 +1,2 @@
+<?php
+require "bootstrap.php";csrf();require "db.php";if($_SERVER["REQUEST_METHOD"]!=="POST")out(["success"=>false,"message"=>"POST required."],405);$d=input();$id=filter_var($d["id"]??null,FILTER_VALIDATE_INT);if(!$id||$id<1)out(["success"=>false,"message"=>"Valid post ID required."],400);try{$s=$pdo->prepare("DELETE FROM posts WHERE id=?");$s->execute([$id]);if(!$s->rowCount())out(["success"=>false,"message"=>"Post not found."],404);out(["success"=>true,"message"=>"Post deleted."]);}catch(PDOException $e){out(["success"=>false,"message"=>"Could not delete post."],500);}

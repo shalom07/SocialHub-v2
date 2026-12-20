@@ -1,0 +1,13 @@
+CREATE DATABASE IF NOT EXISTS socialhub_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE socialhub_db;
+CREATE TABLE IF NOT EXISTS posts(
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ title VARCHAR(255) NOT NULL,
+ caption TEXT NOT NULL,
+ platforms JSON NOT NULL,
+ scheduled_at DATETIME NULL,
+ status ENUM('draft','scheduled') NOT NULL DEFAULT 'draft',
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ INDEX idx_status_date(status,scheduled_at)
+) ENGINE=InnoDB;
